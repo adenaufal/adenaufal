@@ -1,118 +1,84 @@
-<div align="center">
+# Ade Naufal Ammar
 
-# 👋 Yo! I'm Ade
+Full-stack developer in Pekanbaru, Indonesia. I run three small businesses alone, so most of what I write is the software that lets one person do that. The remainder is maps, games, and tools for problems only a nerd has.
 
-### Brands, Bots & Systems — from Pekanbaru
+Below are build notes: what the problem was, how I built it, and where it stops.
 
-Building things in the Indonesian internet since 2010 — merchandise, art studios, conversion services, automation systems. Mostly self-taught. Three businesses under **PT Merchia Studio Kreasi**, plus one thing that's still a secret. 🤫
+## In production
 
-[![Website](https://img.shields.io/badge/Website-adenaufal.com-FF5722?style=for-the-badge&logo=googlechrome&logoColor=white)](https://adenaufal.com)
-[![X](https://img.shields.io/badge/X-@adenaufal-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/adenaufal)
-[![Email](https://img.shields.io/badge/Email-ade.naufal@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ade.naufal@gmail.com)
-[![ORCID](https://img.shields.io/badge/ORCID-0000--0003--1438--8475-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0000-0003-1438-8475)
+### Lapak Bang Ade: payment bots
+**Problem.** A PayPal USD to IDR service that I ran by hand from 2016. Each order needed me to read a receipt.
+**Build.** Bots on Messenger, Discord, and Telegram read the payment receipts and run fraud checks. Build started in May 2024 and shipped in November 2024. Python and TypeScript.
+**Limit.** A human still approves the payout.
+[lapakbangade.com](https://lapakbangade.com)
 
-</div>
+### Chrientmip Studio: studio website
+**Problem.** An illustration studio needs a portfolio that sells commissions, not only shows art.
+**Build.** Portfolio gallery with filters, commission rate sheet, blog, and team pages. Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL.
+**Limit.** It needs a database, so this is the one project where I broke my static-first rule.
+[chrientmip.com](https://chrientmip.com)
 
----
+## Build notes
 
-## 🎨 About Me
+### nafkah
+**Problem.** Compare minimum wage and cost of living for 514 Indonesian regencies and cities.
+**Build.** Static Next.js export. All data ships as files and the map runs on the client, so there is no server.
+**Limit.** New data needs a rebuild.
+[Repo](https://github.com/adenaufal/nafkah) · [Live](https://nafkah.adenaufal.com)
 
-Solo operator in **Pekanbaru, Riau** — remote-first, async by default. Started in the Indonesian ACG and PC gaming scene as a community kid in 2010, turned it into a portfolio of brands: commerce, an illustration studio, a community hub, and the automation that keeps all of it running with one person at the wheel.
+### Tiny Big Sight
+**Problem.** Show the scale of one Comiket day at Tokyo Big Sight.
+**Build.** A zoomable 3D map in the browser with 130,000 simulated visitors.
+**Limit.** The crowd is a simulation, not measured data.
+[Live](https://tiny-bigsight.pages.dev) · source is private
 
-I don't separate creative from technical. Figma and VS Code in the same session — running a commission business also means writing the automation that offloads the repetitive parts, so the fun work gets the attention.
+### Simpul
+**Problem.** Jabodetabek transit lives in six separate maps.
+**Build.** One 3D atlas of MRT, LRT, KRL, TransJakarta, Jak Lingko, and Whoosh. Routes come from TransJakarta GTFS and OpenStreetMap.
+**Limit.** Timetables are simulated. Only TransJakarta publishes GTFS.
+Source is private
 
----
+### Gerobak Studio
+**Problem.** Small vendors cannot give a workshop an accurate brief for a food cart.
+**Build.** A 3D cart configurator as a PWA. The output is a brief with dimensions, ready to send to the workshop.
+**Limit.** It gives sizes, not a construction drawing.
+[Live](https://gerobakstudio.adenaufal.com) · source is private
 
-## 🏗️ Currently Building
+### anti-slop-writing
+**Problem.** Each AI coding tool has its own instruction format, and all of them write with the same tells.
+**Build.** One source prompt, packaged for Claude Code, Gemini CLI, Codex CLI, Copilot, and Cursor.
+**Limit.** A prompt lowers the rate of tells. It does not remove them.
+[Repo](https://github.com/adenaufal/anti-slop-writing)
 
-Three live businesses under one holding company — designed, shipped, and operated solo.
+## Games
 
-| Venture | What it is | Since | Status |
-|---|---|---|---|
-| [**Lapak Bang Ade**](https://lapakbangade.com) | PayPal USD→IDR conversion. Bots read the receipts; trust does the rest. Messenger/Discord/Telegram bots with fraud detection. | 2016 | 🟢 Live |
-| [**Chrientmip Studio**](https://chrientmip.com) | Anime illustration studio, Hoyoverse-focused — artist tiers, client intake, delivery workflow. [Commissions ↗](https://vgen.co/chrientmip) | 2019 | 🟢 Live |
-| [**IDNSteam**](https://bit.ly/IDNSteam) | Indonesian Steam community — Discord + X. The space Indonesian PC gamers actually want. | 2010 | 🟢 Live |
-| **Next 👀** | Something else is almost ready. Not announcing yet. | — | 🔒 Stealth |
+Weekend game dev, with assets generated by Blender scripts.
 
----
+- **Neko Dash**: anime 3D endless runner in three.js. [Play](https://nekodash.adenaufal.com)
+- **Deadline**: top-down action where time moves only when you move. Unity 6 URP.
+- **Whiteout: Nusantara**: isometric survival city builder set in a volcanic winter, Java 1886. Unity 6.
+- **Arcshift**: cyberpunk roguelike deckbuilder in Next.js and Three.js, with procedural audio.
 
-## 📦 The Project Shelf
+## Nerd corner
 
-| Project | What it was | Period |
-|---|---|---|
-| **Hermes Agent** | Self-hosted AI automation stack — 10+ scheduled jobs, 30+ custom skills, content ops across eight brands, on Tencent Cloud Lighthouse. | 2026–now |
-| **NitipMerch** | Event proxy shopping for Indonesian ACG fans — 2500+ catalog entries, sourced and shipped from convention events. Closed Dec 2022. | 2016–2022 |
-| **Zine Projects** | Finance, marketing, production, and shipping for three fan zines — 10–20 contributors per six-month cycle. *Kathimerina* (FGO, 2019), *Die Walpurgisnacht* (2020), *Tartaglia* (Genshin, 2021). | 2019–2021 |
+- [husbandometrics](https://github.com/adenaufal/husbandometrics): popularity rankings for male 2D characters, measured from public sources.
+- [hoshiwake](https://github.com/adenaufal/hoshiwake): local CLI that sorts anime images with SigLIP, on CUDA or CPU.
 
-🧪 **[The Labs](https://adenaufal.com/labs)** — side projects on their own subdomains: [Jadwalin](https://jadwalin.adenaufal.com), [Kanchi](https://kanchi.adenaufal.com), [TropiHug](https://tropihug.pages.dev). Built fast, shipped anyway. Not businesses (yet).
+## Rules I build by
 
----
+- Static first. If it can ship as files on Cloudflare Pages, it does.
+- Local first. Data stays in the browser or SQLite unless there is a reason to move it.
+- One Worker over D1 and R2 before any larger backend.
 
-## ⚡ Superpowers
+## Stack
 
-| | |
+| Layer | Tools |
 |---|---|
-| **Growth & Demand 📈**<br/>`$200K+ ad spend · 6+ years` | Meta Ads · Google Ads · SEO · Analytics · Lead Gen |
-| **Intelligence & Automation 🤖**<br/>`10+ workflows · 3 pipelines` | Claude API · Agent Design · Prompt Engineering · Workflow Automation |
-| **Product & Engineering 🛠️**<br/>`4+ production apps · 0→1 MVPs` | Next.js · Python · TypeScript · Figma · Branding |
-| **Ops & Community 🏰**<br/>`2K+ reach · 10–20 person teams` | Discord · Process Design · Team Coordination · Docs |
+| Frontend | TypeScript, React, Next.js, Vite, Tailwind CSS, Three.js, PWA |
+| Backend | Cloudflare Workers, Python |
+| Data | D1, SQLite, PostgreSQL, R2 |
+| ML and scripts | Python, SigLIP |
+| Games and 3D | Unity 6, Blender scripting |
+| Extensions | Chrome MV3 |
 
----
-
-## 🛠️ Tech Stack
-
-**Languages**
-
-![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white)
-
-**Build & Ship**
-
-![Next.js](https://img.shields.io/badge/-Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/-React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Railway](https://img.shields.io/badge/-Railway-0B0D0E?style=flat-square&logo=railway&logoColor=white)
-![Cloudflare](https://img.shields.io/badge/-Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
-![Figma](https://img.shields.io/badge/-Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
-
-**AI Tooling**
-
-![Claude](https://img.shields.io/badge/-Claude-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![Cursor](https://img.shields.io/badge/-Cursor-000000?style=flat-square&logo=cursor&logoColor=white)
-
-**How I work:** light tooling, fast loops — Claude for thinking, Cursor for building, Railway + Cloudflare for shipping. Most projects start as something I need myself: build it, run it, iterate. The ones that stick become brands; the ones that don't become lessons. Real > hypothetical, every time.
-
----
-
-## ✍️ Writing
-
-Essays on solo operations, pricing, automation, and ten-plus years of selling on the Indonesian internet — Indonesian and English.
-
-- 📝 [**adenaufal.com/blog**](https://adenaufal.com/blog) · [RSS](https://adenaufal.com/rss.xml)
-- 📰 [Nawala Karsa](https://nawalakarsa.id/author/adenaufal/) — tech and internet culture
-- 📰 [Tech in Asia ID](https://id.techinasia.com/asal-mula-founder-dealmedan-keluar-dari-zona-aman-dan-berdikari-demi-membuat-startup) — startup profile
-- 📓 [Nauf-vault](https://naufv.wordpress.com/) — personal blog, sporadic
-
----
-
-## 📌 Now
-
-*Inspired by [Derek Sivers' /now](https://nownownow.com)* · Updated September 2026
-
-- Scaling Hermes Agent's content ops across the portfolio
-- Getting the unannounced brand ready to ship
-- Studying Japanese (JLPT N5 → N3 track)
-- Writing about AI-first solo entrepreneurship for the Indonesian dev community
-
----
-
-<div align="center">
-
-## 🤝 Let's Connect
-
-DMs open on [X](https://x.com/adenaufal) — doujins, anime, art, AI automation, creator-economy tooling, or anything interesting in the ACG space.
-
-<sub>Brands, bots, systems — one person runs it all.</sub>
-
-</div>
+Issues and PRs are open on each public repo. Elsewhere: [adenaufal.com](https://adenaufal.com) · [@adenaufal](https://x.com/adenaufal)
