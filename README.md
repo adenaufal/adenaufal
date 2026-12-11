@@ -1,49 +1,84 @@
 # Ade Naufal Ammar
 
-The business side is at [adenaufal.com](https://adenaufal.com). This page is the workshop: the code I can show, sorted by what it is for.
+Full-stack developer in Pekanbaru, Indonesia. I run three small businesses alone, so most of what I write is the software that lets one person do that. The remainder is maps, games, and tools for problems only a nerd has.
 
-Most of my repos are private because they run paid things. Everything below is public and open to read, fork, or break.
+Below are build notes: what the problem was, how I built it, and where it stops.
 
-## Used by other people
+## In production
 
-| Repo | What it does | |
-|---|---|---|
-| [anti-slop-writing](https://github.com/adenaufal/anti-slop-writing) | A system prompt that removes the usual LLM style tells. Works with Claude Code, Gemini CLI, Codex CLI, Copilot, Cursor, and web chat. | ![stars](https://img.shields.io/github/stars/adenaufal/anti-slop-writing?style=flat-square&label=%E2%98%85&color=222) |
-| [nafkah](https://github.com/adenaufal/nafkah) | Interactive map of minimum wage against cost of living in all 514 Indonesian regencies and cities. Static Next.js, data under CC BY 4.0. [Live](https://nafkah.adenaufal.com) | ![stars](https://img.shields.io/github/stars/adenaufal/nafkah?style=flat-square&label=%E2%98%85&color=222) |
+### Lapak Bang Ade: payment bots
+**Problem.** A PayPal USD to IDR service that I ran by hand from 2016. Each order needed me to read a receipt.
+**Build.** Bots on Messenger, Discord, and Telegram read the payment receipts and run fraud checks. Build started in May 2024 and shipped in November 2024. Python and TypeScript.
+**Limit.** A human still approves the payout.
+[lapakbangade.com](https://lapakbangade.com)
 
-## Browser tools, no backend
+### Chrientmip Studio: studio website
+**Problem.** An illustration studio needs a portfolio that sells commissions, not only shows art.
+**Build.** Portfolio gallery with filters, commission rate sheet, blog, and team pages. Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL.
+**Limit.** It needs a database, so this is the one project where I broke my static-first rule.
+[chrientmip.com](https://chrientmip.com)
 
-Each one runs fully on the client. No account, no upload, no server bill.
+## Build notes
 
-- [meshly](https://github.com/adenaufal/meshly): mesh gradient studio with an OKLab engine. Exports PNG, SVG, and CSS. [Live](https://meshly.pages.dev)
-- [shrinkpic](https://github.com/adenaufal/shrinkpic): JPG, PNG, and WebP compression in the browser. [Live](https://shrinkpic.adenaufal.com)
-- [foliate](https://github.com/adenaufal/foliate): Markdown manuscript to a typeset PDF ebook, through Typst and Pandoc.
-- [kotodama](https://github.com/adenaufal/kotodama): Chrome and Edge extension that drafts tweets and replies in your own voice.
-- [threads-video-downloader](https://github.com/adenaufal/threads-video-downloader): Chrome extension that saves videos from Threads.
-- [iritku](https://github.com/adenaufal/iritku): PWA that tracks motorcycle fuel efficiency.
+### nafkah
+**Problem.** Compare minimum wage and cost of living for 514 Indonesian regencies and cities.
+**Build.** Static Next.js export. All data ships as files and the map runs on the client, so there is no server.
+**Limit.** New data needs a rebuild.
+[Repo](https://github.com/adenaufal/nafkah) · [Live](https://nafkah.adenaufal.com)
 
-## For Indonesia
+### Tiny Big Sight
+**Problem.** Show the scale of one Comiket day at Tokyo Big Sight.
+**Build.** A zoomable 3D map in the browser with 130,000 simulated visitors.
+**Limit.** The crowd is a simulation, not measured data.
+[Live](https://tiny-bigsight.pages.dev) · source is private
 
-- [jalan-keluar](https://github.com/adenaufal/jalan-keluar): a free guide for families who want to get out of poverty. One HTML file, opens offline.
-- [lawan-karhutla](https://github.com/adenaufal/lawan-karhutla): turns your profile photo into the sky colour of Palangka Raya under forest-fire haze. [Live](https://lawankarhutla.pages.dev)
-- [shollu-modern](https://github.com/adenaufal/shollu-modern): cross-platform prayer reminder, a revival of Shollu by Ebta Setiawan (2004 to 2012).
+### Simpul
+**Problem.** Jabodetabek transit lives in six separate maps.
+**Build.** One 3D atlas of MRT, LRT, KRL, TransJakarta, Jak Lingko, and Whoosh. Routes come from TransJakarta GTFS and OpenStreetMap.
+**Limit.** Timetables are simulated. Only TransJakarta publishes GTFS.
+Source is private
 
-## Fandom and odd ones
+### Gerobak Studio
+**Problem.** Small vendors cannot give a workshop an accurate brief for a food cart.
+**Build.** A 3D cart configurator as a PWA. The output is a brief with dimensions, ready to send to the workshop.
+**Limit.** It gives sizes, not a construction drawing.
+[Live](https://gerobakstudio.adenaufal.com) · source is private
+
+### anti-slop-writing
+**Problem.** Each AI coding tool has its own instruction format, and all of them write with the same tells.
+**Build.** One source prompt, packaged for Claude Code, Gemini CLI, Codex CLI, Copilot, and Cursor.
+**Limit.** A prompt lowers the rate of tells. It does not remove them.
+[Repo](https://github.com/adenaufal/anti-slop-writing)
+
+## Games
+
+Weekend game dev, with assets generated by Blender scripts.
+
+- **Neko Dash**: anime 3D endless runner in three.js. [Play](https://nekodash.adenaufal.com)
+- **Deadline**: top-down action where time moves only when you move. Unity 6 URP.
+- **Whiteout: Nusantara**: isometric survival city builder set in a volcanic winter, Java 1886. Unity 6.
+- **Arcshift**: cyberpunk roguelike deckbuilder in Next.js and Three.js, with procedural audio.
+
+## Nerd corner
 
 - [husbandometrics](https://github.com/adenaufal/husbandometrics): popularity rankings for male 2D characters, measured from public sources.
-- [hoshiwake](https://github.com/adenaufal/hoshiwake): local Python CLI that sorts anime images into SFW, NSFW, and uncertain with SigLIP.
-- [doujindesk](https://github.com/adenaufal/doujindesk): PWA for doujin and comic convention management.
-- [genshin-oc-archives](https://github.com/adenaufal/genshin-oc-archives): a museum-style archive for two Genshin Impact original characters. [Live](https://genshin-oc.pages.dev/)
-- [widya-the-bookwyrm](https://github.com/adenaufal/widya-the-bookwyrm): a virtual bookwyrm that GitHub Actions wakes three times a day to collect facts from free APIs, level up, and write a journal.
-- [mewgenics-hoard](https://github.com/adenaufal/mewgenics-hoard): item hoard manager for Mewgenics. Archived.
+- [hoshiwake](https://github.com/adenaufal/hoshiwake): local CLI that sorts anime images with SigLIP, on CUDA or CPU.
 
-## Defaults
+## Rules I build by
 
-- Static first. If a project can ship as files on Cloudflare Pages, it does.
-- Local first. Data stays in the browser or in SQLite unless there is a reason to move it.
-- No account wall and no tracker on free tools.
-- TypeScript for apps, Python for scripts and ML, plain HTML when one file is enough.
+- Static first. If it can ship as files on Cloudflare Pages, it does.
+- Local first. Data stays in the browser or SQLite unless there is a reason to move it.
+- One Worker over D1 and R2 before any larger backend.
 
-## Issues and PRs
+## Stack
 
-Open an issue on the repo itself. I read all of them, and small fixed-scope PRs merge fastest. For other things, DM [@adenaufal](https://x.com/adenaufal) on X.
+| Layer | Tools |
+|---|---|
+| Frontend | TypeScript, React, Next.js, Vite, Tailwind CSS, Three.js, PWA |
+| Backend | Cloudflare Workers, Python |
+| Data | D1, SQLite, PostgreSQL, R2 |
+| ML and scripts | Python, SigLIP |
+| Games and 3D | Unity 6, Blender scripting |
+| Extensions | Chrome MV3 |
+
+Issues and PRs are open on each public repo. Elsewhere: [adenaufal.com](https://adenaufal.com) · [@adenaufal](https://x.com/adenaufal)
